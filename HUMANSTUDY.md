@@ -2,7 +2,7 @@
 
 A lightly patched fork of [anomalyco/opencode](https://github.com/anomalyco/opencode)
 (formerly sst/opencode), maintained by HumanStudy Hub as the agent kernel of the desktop app.
-Base: upstream tag `v1.19.0` (previous base `v1.18.21`, kept as tag `humanstudy-1.18.21-final`). Branch: `humanstudy` (default). Everything not listed under
+Base: upstream tag `v1.19.6` (previous base `v1.19.0`, kept as tag `humanstudy-1.19.0-final`). Branch: `humanstudy` (default). Everything not listed under
 "Patches" is identical to upstream.
 
 ## Patches
@@ -68,6 +68,13 @@ Audit notes for upstream v1.19.0 (re-checked from v1.18.21; re-check on each reb
 - No new analytics, share, telemetry or default-permission changes. New URLs in the diff are
   Cloudflare AI Gateway / Azure provider endpoints (used only when those providers are configured)
   and the OpenCode 2 links above.
+- Re-checked for upstream v1.19.6 (33 commits after v1.19.0): session sharing is discontinued upstream
+  (share/unshare endpoints remain as no-ops); history images re-sent to the model are capped; reasoning variants
+  come from configured options; OpenCode 1 update discovery stays on 1.x via npm (still skipped by
+  `autoupdate: false`). The only new URL is the Chocolatey package feed used by that update check. No new
+  analytics, telemetry or default-permission changes.
+- Web search (`websearch` tool) is off unless `OPENCODE_ENABLE_EXA=1` (Exa's public MCP endpoint, no key; only
+  the query text is sent) or `OPENCODE_ENABLE_PARALLEL=1`. The desktop app sets `OPENCODE_ENABLE_EXA=1`.
 - Upstream tests that assert pristine defaults fail by design on this fork (`share` default,
   `permission` key order, `permission` undefined in v2-compat loading): 3 tests in `test/config`.
 - Instructions: `AGENTS.md` is found by walking up from the working directory to the worktree root
